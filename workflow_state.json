@@ -1,0 +1,100 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Research Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Research Coordinator",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "web_research_agent",
+        "type": "Agent",
+        "label": "Web Research Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "report_synthesis_agent",
+        "type": "Agent",
+        "label": "Report Synthesis Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "web_research_agent" },
+      { "source": "manager_agent", "target": "report_synthesis_agent" },
+      { "source": "web_research_agent", "target": "output_node" },
+      { "source": "report_synthesis_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "web_research_agent": {
+      "agent_id": "699f75b81dc006ed3c885ee5",
+      "name": "Web Research Agent",
+      "description": "Searches the internet for relevant sources, extracts key facts, data points, and quotes, and returns structured findings with source URLs for citation",
+      "role": "Expert web researcher and source analyst",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "type": "sub-agent",
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/web_research_agent_response.json"
+    },
+    "report_synthesis_agent": {
+      "agent_id": "699f75cb1629d0f715c3d4ed",
+      "name": "Report Synthesis Agent",
+      "description": "Analyzes research findings, identifies patterns and consensus across sources, resolves contradictions, and composes a structured report with inline citations and a references section",
+      "role": "Expert research analyst and report writer",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "type": "sub-agent",
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/report_synthesis_agent_response.json"
+    },
+    "manager_agent": {
+      "agent_id": "699f75dd1dc006ed3c885ee9",
+      "name": "Research Coordinator",
+      "description": "Coordinates the research workflow — routes user topic to sub-agents, manages the research-to-report pipeline, and aggregates the final cited report",
+      "role": "Senior research coordinator and project manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "type": "manager",
+      "capabilities": ["text"],
+      "managed_agents": [
+        {
+          "id": "699f75b81dc006ed3c885ee5",
+          "name": "Web Research Agent"
+        },
+        {
+          "id": "699f75cb1629d0f715c3d4ed",
+          "name": "Report Synthesis Agent"
+        }
+      ],
+      "response_schema_file": "response_schemas/research_coordinator_response.json"
+    }
+  },
+  "primary_agent_id": "699f75dd1dc006ed3c885ee9",
+  "agent_ids": [
+    "699f75b81dc006ed3c885ee5",
+    "699f75cb1629d0f715c3d4ed",
+    "699f75dd1dc006ed3c885ee9"
+  ]
+}

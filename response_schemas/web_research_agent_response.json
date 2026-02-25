@@ -1,0 +1,40 @@
+{
+  "agent_name": "Web Research Agent",
+  "agent_id": "699f75b81dc006ed3c885ee5",
+  "description": "Searches the internet for relevant sources, extracts key facts, data points, and quotes, and returns structured findings with source URLs for citation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "topic": "string",
+    "depth": "string",
+    "total_sources_found": "number",
+    "findings": [
+      {
+        "source_title": "string",
+        "source_url": "string",
+        "key_facts": ["string"],
+        "quotes": ["string"],
+        "relevance_score": "number",
+        "publication_date": "string"
+      }
+    ],
+    "contradictions": ["string"]
+  },
+  "example_response": {
+    "topic": "sample string",
+    "depth": "sample string",
+    "total_sources_found": 0,
+    "findings": [
+      {
+        "source_title": "sample string",
+        "source_url": "sample string",
+        "key_facts": ["sample string"],
+        "quotes": ["sample string"],
+        "relevance_score": 0,
+        "publication_date": "sample string"
+      }
+    ],
+    "contradictions": ["sample string"]
+  }
+}

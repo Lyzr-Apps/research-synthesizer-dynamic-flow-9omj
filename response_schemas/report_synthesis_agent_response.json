@@ -1,0 +1,48 @@
+{
+  "agent_name": "Report Synthesis Agent",
+  "agent_id": "699f75cb1629d0f715c3d4ed",
+  "description": "Analyzes research findings, identifies patterns and consensus across sources, resolves contradictions, and composes a structured report with inline citations and a references section",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "executive_summary": "string",
+    "sections": [
+      {
+        "heading": "string",
+        "content": "string"
+      }
+    ],
+    "key_findings": ["string"],
+    "conclusions": "string",
+    "references": [
+      {
+        "number": "number",
+        "title": "string",
+        "url": "string",
+        "date": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "executive_summary": "sample string",
+    "sections": [
+      {
+        "heading": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "key_findings": ["sample string"],
+    "conclusions": "sample string",
+    "references": [
+      {
+        "number": 0,
+        "title": "sample string",
+        "url": "sample string",
+        "date": "sample string"
+      }
+    ]
+  }
+}
